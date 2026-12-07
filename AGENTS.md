@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the TanStack Start router and shared Coinstax shell in the root layout; this preserves the platform's navigation and hosting integration.
+- Keep typed market fixtures and filtering/sorting in `src/data/markets.ts`; this isolates the demo data for a future API replacement.
+- Define the Coinstax visual system in `src/styles.css` and use shared dashboard components; this keeps all pages consistent with the reference.
+- Keep this version frontend-only with demo data and placeholder secondary pages; no connected financial services are represented as live.
