@@ -3,3 +3,8 @@
 - [x] Implement search, filters, sorting and placeholder navigation.
 - [x] Verify desktop/mobile behavior and tests.
 - Hosting note: retains the platform-required TanStack Start setup; a standalone static Hostinger export is not included.
+
+## Aurevix update
+- [x] Replace branding with the supplied logo and matching favicon.
+- [x] Remove sample coins and market figures.
+- [x] Verify empty markets and branding.

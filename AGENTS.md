@@ -31,6 +31,6 @@ use the editor.
 
 ## Project architecture
 - Keep the TanStack Start router and shared Coinstax shell in the root layout; this preserves the platform's navigation and hosting integration.
-- Keep typed market fixtures and filtering/sorting in `src/data/markets.ts`; this isolates the demo data for a future API replacement.
+- Keep the typed empty market data source and filtering/sorting in `src/data/markets.ts`; this provides a single replacement point for a future API.
 - Define the Coinstax visual system in `src/styles.css` and use shared dashboard components; this keeps all pages consistent with the reference.
-- Keep this version frontend-only with demo data and placeholder secondary pages; no connected financial services are represented as live.
+- Keep this version frontend-only with empty markets and placeholder secondary pages; no connected financial services are represented as live.
