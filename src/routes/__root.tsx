@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CoinstaxShell } from '@/components/coinstax/shell';
+import { AppAuthProvider } from '@/components/coinstax/auth-provider';
 
 function NotFoundComponent() {
   return (
@@ -125,7 +126,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <CoinstaxShell><Outlet /></CoinstaxShell>
+      <AppAuthProvider><CoinstaxShell><Outlet /></CoinstaxShell></AppAuthProvider>
     </QueryClientProvider>
   );
 }

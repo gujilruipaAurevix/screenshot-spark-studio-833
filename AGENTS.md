@@ -33,4 +33,7 @@ use the editor.
 - Keep the TanStack Start router and shared Coinstax shell in the root layout; this preserves the platform's navigation and hosting integration.
 - Keep the typed empty market data source and filtering/sorting in `src/data/markets.ts`; this provides a single replacement point for a future API.
 - Define the Coinstax visual system in `src/styles.css` and use shared dashboard components; this keeps all pages consistent with the reference.
-- Keep this version frontend-only with empty markets and placeholder secondary pages; no connected financial services are represented as live.
+- Keep markets empty and financial services disconnected; administrator logo diagnostics alone uses authenticated Cloud and AI server functions.
+- Store administrator roles separately and verify them on every AI request; never infer privileges from the browser or signup order.
+- Keep diagnostic screenshots transient and validated on both sides; pass image data directly to the vision model rather than storing private screenshots publicly.
+- Subscribe to identity changes once in the root auth provider; public settings offers inline sign-in and server functions enforce access.

@@ -1,9 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Settings } from 'lucide-react';
-import { PlaceholderPage } from '@/components/coinstax/placeholder-page';
+import { LogoChecker } from '@/components/coinstax/logo-checker';
 import { pageMetadata } from '@/lib/page-metadata';
 export const Route = createFileRoute('/settings')({
- head: () => pageMetadata('Settings', 'Settings workspace for Aurevix, your crypto market dashboard.'),
+ head: () => pageMetadata('Settings', 'Administrator screenshot-based logo diagnostics for Aurevix.'),
  component: Page,
 });
-function Page() { return <PlaceholderPage title="Settings" icon={Settings} message="No settings to configure yet."/>; }
+function Page() { return <LogoChecker/>; }

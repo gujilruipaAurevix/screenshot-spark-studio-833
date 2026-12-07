@@ -12,3 +12,9 @@
 ## Menu update
 - [x] Replace Portfolio and Transactions with NFT Update and InfoFi Camping pages.
 - [x] Verify navigation and tests.
+
+## Administrator logo checker
+- [ ] Add secure administrator access and sign-in.
+- [ ] Add screenshot/device input and AI diagnosis.
+- [ ] Verify authorized analysis and unauthorized rejection.
+- [ ] Assign administrator access after the owner supplies an email address.
