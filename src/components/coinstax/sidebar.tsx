@@ -1,14 +1,14 @@
 import { Link } from '@tanstack/react-router';
-import { House, ChartCandlestick, ChartNoAxesCombined, ArrowLeftRight, Newspaper, Calculator, Settings, PanelLeft } from 'lucide-react';
+import { House, Images, ChartNoAxesCombined, Megaphone, Newspaper, Calculator, Settings, PanelLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SearchInput } from './search-input';
 import wordmark from '@/assets/aurevix-logo-clean.png.asset.json';
 import mark from '@/assets/aurevix-symbol-clean.png.asset.json';
 const navigation = [
   { label: 'Dashboard', to: '/dashboard', icon: House },
-  { label: 'Portfolio', to: '/portfolio', icon: ChartCandlestick },
+  { label: 'NFT Update', to: '/nft-update', icon: Images },
   { label: 'Markets', to: '/markets', icon: ChartNoAxesCombined },
-  { label: 'Transactions', to: '/transactions', icon: ArrowLeftRight },
+  { label: 'InfoFi Camping', to: '/infofi-camping', icon: Megaphone },
   { label: 'News', to: '/news', icon: Newspaper },
   { label: 'Calculator', to: '/calculator', icon: Calculator },
 ] as const;

@@ -12,11 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as InfofiCampingRouteImport } from './routes/infofi-camping'
 import { Route as MarketsRouteImport } from './routes/markets'
 import { Route as NewsRouteImport } from './routes/news'
-import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as NftUpdateRouteImport } from './routes/nft-update'
 import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as TransactionsRouteImport } from './routes/transactions'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -33,6 +33,11 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InfofiCampingRoute = InfofiCampingRouteImport.update({
+  id: '/infofi-camping',
+  path: '/infofi-camping',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketsRoute = MarketsRouteImport.update({
   id: '/markets',
   path: '/markets',
@@ -43,9 +48,9 @@ const NewsRoute = NewsRouteImport.update({
   path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PortfolioRoute = PortfolioRouteImport.update({
-  id: '/portfolio',
-  path: '/portfolio',
+const NftUpdateRoute = NftUpdateRouteImport.update({
+  id: '/nft-update',
+  path: '/nft-update',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -53,42 +58,37 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TransactionsRoute = TransactionsRouteImport.update({
-  id: '/transactions',
-  path: '/transactions',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calculator': typeof CalculatorRoute
   '/dashboard': typeof DashboardRoute
+  '/infofi-camping': typeof InfofiCampingRoute
   '/markets': typeof MarketsRoute
   '/news': typeof NewsRoute
-  '/portfolio': typeof PortfolioRoute
+  '/nft-update': typeof NftUpdateRoute
   '/settings': typeof SettingsRoute
-  '/transactions': typeof TransactionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calculator': typeof CalculatorRoute
   '/dashboard': typeof DashboardRoute
+  '/infofi-camping': typeof InfofiCampingRoute
   '/markets': typeof MarketsRoute
   '/news': typeof NewsRoute
-  '/portfolio': typeof PortfolioRoute
+  '/nft-update': typeof NftUpdateRoute
   '/settings': typeof SettingsRoute
-  '/transactions': typeof TransactionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/calculator': typeof CalculatorRoute
   '/dashboard': typeof DashboardRoute
+  '/infofi-camping': typeof InfofiCampingRoute
   '/markets': typeof MarketsRoute
   '/news': typeof NewsRoute
-  '/portfolio': typeof PortfolioRoute
+  '/nft-update': typeof NftUpdateRoute
   '/settings': typeof SettingsRoute
-  '/transactions': typeof TransactionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -96,42 +96,42 @@ export interface FileRouteTypes {
     | '/'
     | '/calculator'
     | '/dashboard'
+    | '/infofi-camping'
     | '/markets'
     | '/news'
-    | '/portfolio'
+    | '/nft-update'
     | '/settings'
-    | '/transactions'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/calculator'
     | '/dashboard'
+    | '/infofi-camping'
     | '/markets'
     | '/news'
-    | '/portfolio'
+    | '/nft-update'
     | '/settings'
-    | '/transactions'
   id:
     | '__root__'
     | '/'
     | '/calculator'
     | '/dashboard'
+    | '/infofi-camping'
     | '/markets'
     | '/news'
-    | '/portfolio'
+    | '/nft-update'
     | '/settings'
-    | '/transactions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalculatorRoute: typeof CalculatorRoute
   DashboardRoute: typeof DashboardRoute
+  InfofiCampingRoute: typeof InfofiCampingRoute
   MarketsRoute: typeof MarketsRoute
   NewsRoute: typeof NewsRoute
-  PortfolioRoute: typeof PortfolioRoute
+  NftUpdateRoute: typeof NftUpdateRoute
   SettingsRoute: typeof SettingsRoute
-  TransactionsRoute: typeof TransactionsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -157,6 +157,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/infofi-camping': {
+      id: '/infofi-camping'
+      path: '/infofi-camping'
+      fullPath: '/infofi-camping'
+      preLoaderRoute: typeof InfofiCampingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/markets': {
       id: '/markets'
       path: '/markets'
@@ -171,11 +178,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/portfolio': {
-      id: '/portfolio'
-      path: '/portfolio'
-      fullPath: '/portfolio'
-      preLoaderRoute: typeof PortfolioRouteImport
+    '/nft-update': {
+      id: '/nft-update'
+      path: '/nft-update'
+      fullPath: '/nft-update'
+      preLoaderRoute: typeof NftUpdateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -185,13 +192,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/transactions': {
-      id: '/transactions'
-      path: '/transactions'
-      fullPath: '/transactions'
-      preLoaderRoute: typeof TransactionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -199,11 +199,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalculatorRoute: CalculatorRoute,
   DashboardRoute: DashboardRoute,
+  InfofiCampingRoute: InfofiCampingRoute,
   MarketsRoute: MarketsRoute,
   NewsRoute: NewsRoute,
-  PortfolioRoute: PortfolioRoute,
+  NftUpdateRoute: NftUpdateRoute,
   SettingsRoute: SettingsRoute,
-  TransactionsRoute: TransactionsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

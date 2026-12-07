@@ -8,3 +8,7 @@
 - [x] Replace branding with the supplied logo and matching favicon.
 - [x] Remove sample coins and market figures.
 - [x] Verify empty markets and branding.
+
+## Menu update
+- [x] Replace Portfolio and Transactions with NFT Update and InfoFi Camping pages.
+- [x] Verify navigation and tests.
