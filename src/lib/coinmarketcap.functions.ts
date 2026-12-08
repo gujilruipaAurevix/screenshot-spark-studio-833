@@ -24,8 +24,10 @@ const responseSchema = z.object({
   status: z.object({ timestamp: z.string() }).optional(),
 });
 
-type MarketResponse = { assets: Asset[]; updatedAt: string | null; error: string | null };
+export type MarketStatus = 'connected' | 'not_configured' | 'error';
+type MarketResponse = { assets: Asset[]; updatedAt: string | null; error: string | null; status: MarketStatus; lastSuccessAt: string | null };
 let cached: { payload: MarketResponse; expiresAt: number } | null = null;
+let lastSuccessAt: string | null = null;
 
 export const getMarketAssets = createServerFn({ method: 'GET' }).handler(async (): Promise<MarketResponse> => {
   if (cached && cached.expiresAt > Date.now()) return cached.payload;
@@ -33,7 +35,7 @@ export const getMarketAssets = createServerFn({ method: 'GET' }).handler(async (
   const connectionKey = process.env['UDC_COINMARKETCAP_API_KEY'];
   const gatewayKey = process.env['LOVABLE_API_KEY'];
   if (!connectionKey || !gatewayKey) {
-    return { assets: [], updatedAt: null, error: 'The CoinMarketCap connection is not configured.' };
+    return { assets: [], updatedAt: null, error: 'The CoinMarketCap connection is not configured.', status: 'not_configured', lastSuccessAt };
   }
 
   try {
@@ -47,16 +49,19 @@ export const getMarketAssets = createServerFn({ method: 'GET' }).handler(async (
     const body = await response.text();
     if (!response.ok) {
       console.error(`CoinMarketCap request failed [${response.status}]: ${body}`);
-      return { assets: [], updatedAt: null, error: `CoinMarketCap request failed [${response.status}]: ${body}` };
+      return { assets: [], updatedAt: null, error: `CoinMarketCap request failed [${response.status}]`, status: 'error', lastSuccessAt };
     }
 
     const parsed = responseSchema.safeParse(JSON.parse(body));
     if (!parsed.success) {
       console.error('CoinMarketCap returned an unexpected response', parsed.error.issues);
-      return { assets: [], updatedAt: null, error: 'CoinMarketCap returned data in an unexpected format.' };
+      return { assets: [], updatedAt: null, error: 'CoinMarketCap returned data in an unexpected format.', status: 'error', lastSuccessAt };
     }
 
-    const payload = {
+    lastSuccessAt = new Date().toISOString();
+    const payload: MarketResponse = {
+      status: 'connected',
+      lastSuccessAt,
       assets: mapListings(parsed.data.data),
       updatedAt: parsed.data.status?.timestamp ?? new Date().toISOString(),
       error: null,
@@ -65,6 +70,6 @@ export const getMarketAssets = createServerFn({ method: 'GET' }).handler(async (
     return payload;
   } catch (error) {
     console.error('CoinMarketCap request could not complete', error);
-    return { assets: [], updatedAt: null, error: 'Market data is temporarily unavailable. Please try again.' };
+    return { assets: [], updatedAt: null, error: 'Market data is temporarily unavailable. Please try again.', status: 'error', lastSuccessAt };
   }
 });

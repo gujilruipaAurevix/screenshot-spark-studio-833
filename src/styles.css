@@ -276,3 +276,9 @@ body { font-family: 'Geist', sans-serif; letter-spacing: 0; }
   .market-attribution { text-align: left; line-height: 18px; }
 }
 @media(prefers-reduced-motion: reduce) { *,*::before,*::after { transition: none !important; } }
+
+.market-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 10px 14px; margin-bottom: 16px; border: 1px solid rgb(255 255 255 / 0.08); border-radius: 12px; background: rgb(255 255 255 / 0.03); font-size: 13px; color: var(--muted-foreground); }
+.market-status strong { color: var(--foreground); font-weight: 500; margin-right: 6px; }
+.market-status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; margin-right: 6px; background: var(--muted-foreground); }
+.market-status[data-state="connected"] .market-status-dot { background: var(--positive, #4ade80); }
+.market-status[data-state="error"] .market-status-dot, .market-status[data-state="not_configured"] .market-status-dot { background: var(--negative, #f87171); }

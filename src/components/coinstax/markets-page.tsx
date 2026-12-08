@@ -8,6 +8,7 @@ import { selectAssets, type AssetFilter, type SortKey } from '@/data/markets';
 import { FilterTabs } from './filter-tabs';
 import { AssetsTable } from './assets-table';
 import { useAssetSearch } from './shell';
+import { MarketStatusPanel } from './market-status-panel';
 
 export function MarketsPage() {
   const query = useAssetSearch();
@@ -35,6 +36,7 @@ export function MarketsPage() {
   return <>
     <header className="page-header"><h1>Markets</h1></header>
     <div className="markets-body">
+      <MarketStatusPanel pending={markets.isPending} unreachable={markets.isError} status={markets.data?.status} lastSuccessAt={markets.data?.lastSuccessAt ?? null} checkedAt={markets.dataUpdatedAt}/>
       <FilterTabs value={filter} onChange={setFilter}/>
       {markets.isPending ? <div className="empty-state" role="status"><LoaderCircle className="animate-spin motion-reduce:animate-none"/><h2>Loading live market data</h2></div>
         : error ? <div className="empty-state" role="alert"><CloudOff/><h2>Market data unavailable</h2><p>{error}</p><Button variant="outline" onClick={() => void markets.refetch()}>Try again</Button></div>
