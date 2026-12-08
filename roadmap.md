@@ -14,13 +14,14 @@
 - [x] Verify navigation and tests.
 
 ## Administrator logo checker
-- [ ] Add secure administrator access and sign-in.
-- [ ] Add screenshot/device input and AI diagnosis.
-- [ ] Verify authorized analysis and unauthorized rejection.
+- [x] Add secure administrator access and sign-in.
+- [x] Add screenshot/device input and AI diagnosis.
+- [x] Verify the signed-out gate and administrator denial unit tests.
+- [ ] Verify authorized AI analysis; blocked until an administrator email is supplied and an authorized account is available.
 - [ ] Assign administrator access after the owner supplies an email address.
 
 ## Current request
-- [ ] Put the supplied Aurevix symbol beside the white Aurevix name and fix the broken brand image.
-- [ ] Connect Markets to CoinMarketCap without exposing its credential in the browser.
-- [ ] Resolve the logo checker type errors and verify its authorized flow.
-- [ ] Verify desktop/mobile branding, live market data and tests.
+- [x] Put the supplied Aurevix symbol beside the white Aurevix name and fix the broken brand image.
+- [x] Connect Markets to CoinMarketCap without exposing its credential in the browser.
+- [x] Resolve the logo checker type errors.
+- [x] Verify desktop/mobile branding, live market data and tests.
