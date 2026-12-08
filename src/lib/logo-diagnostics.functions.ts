@@ -38,7 +38,7 @@ export const diagnoseLogo = createServerFn({ method: 'POST' }).middleware([requi
         if (event.type === 'response.output_text.delta') output += event.delta;
         if (event.type === 'response.completed') completed = true;
         if (event.type === 'response.refusal.delta') refused = true;
-        if (event.type === 'response.failed' || event.type === 'response.incomplete' || event.type === 'error') completed = false;
+        if (event.type === 'response.incomplete') completed = false;
       }
       if (refused) return { diagnosis: null, error: 'The model declined to analyze this screenshot.' };
       if (!completed) return { diagnosis: null, error: 'Analysis did not finish. Your screenshot and description are still available.' };

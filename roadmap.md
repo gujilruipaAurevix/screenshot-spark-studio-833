@@ -18,3 +18,9 @@
 - [ ] Add screenshot/device input and AI diagnosis.
 - [ ] Verify authorized analysis and unauthorized rejection.
 - [ ] Assign administrator access after the owner supplies an email address.
+
+## Current request
+- [ ] Put the supplied Aurevix symbol beside the white Aurevix name and fix the broken brand image.
+- [ ] Connect Markets to CoinMarketCap without exposing its credential in the browser.
+- [ ] Resolve the logo checker type errors and verify its authorized flow.
+- [ ] Verify desktop/mobile branding, live market data and tests.
